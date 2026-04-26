@@ -1,0 +1,4 @@
+- Always read docs/ before coding
+- Follow DDD
+- Build working features only
+- No placeholders

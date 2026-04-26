@@ -1,0 +1,3 @@
+- Test core flows
+- API must be testable
+- No untested critical logic

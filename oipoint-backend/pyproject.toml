@@ -1,0 +1,49 @@
+[project]
+name = "oipoint-backend"
+version = "0.1.0"
+description = "OiPoint travel intelligence platform — FastAPI backend (DDD modular monolith)."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "OiPoint" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "passlib[argon2]>=1.7.4",
+    "python-jose[cryptography]>=3.3",
+    "celery>=5.4",
+    "redis>=5.2",
+    "python-multipart>=0.0.20",
+    "email-validator>=2.2",
+    "argon2-cffi>=23.1",
+    "cloudinary>=1.44.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# B008 fights FastAPI: `Depends()` and `Query()` as defaults are idiomatic.
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["app/tests"]
